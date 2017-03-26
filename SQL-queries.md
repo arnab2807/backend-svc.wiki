@@ -1,1 +1,112 @@
-SQL queries
+# SQL queries
+
+CREATE TABLE activities (
+  ACT_ID varchar(48) NOT NULL,
+  USER_NBR varchar(45) NOT NULL,
+  ACT_TYP varchar(45) NOT NULL,
+  ACT_TIME varchar(45) NOT NULL,
+  ACT_STATUS varchar(45) NOT NULL,
+  EFF_ID varchar(45) DEFAULT NULL,
+  PRIMARY KEY (ACT_ID)
+);
+
+***
+
+CREATE TABLE backend_user (
+  USER_NUMBER varchar(15) NOT NULL,
+  FULL_NAME varchar(60) NOT NULL,
+  ADDRESS varchar(60) NOT NULL,
+  PIN varchar(6) NOT NULL,
+  PHONE varchar(15) NOT NULL,
+  EMAIL varchar(60) NOT NULL,
+  DP_PATH varchar(256) NOT NULL,
+  OCCUPATION varchar(60) NOT NULL,
+  AUTH_LEVEL varchar(4) NOT NULL,
+  HIGHEST_DEGREE varchar(6) NOT NULL,
+  PRIMARY KEY (USER_NUMBER)
+);
+
+***
+
+CREATE TABLE degree (
+  DGRE_ID varchar(15) NOT NULL,
+  DGRE_NM varchar(60) NOT NULL,
+  PRIMARY KEY (DGRE_ID)
+);
+
+***
+
+CREATE TABLE institution (
+  INST_ID varchar(15) NOT NULL,
+  INST_NM varchar(60) NOT NULL,
+  INST_LVL varchar(4) NOT NULL,
+  PRIMARY KEY (INST_ID)
+);
+***
+CREATE TABLE login_history (
+  SESSION_ID varchar(45) NOT NULL,
+  USER_ID varchar(45) NOT NULL,
+  LOGIN_TIME DATE NOT NULL,
+  LOGOUT_TIME DATE DEFAULT NULL,
+  AUTH_MODE varchar(45) DEFAULT NULL,
+  LOGOUT_MODE varchar(45) DEFAULT NULL,
+  PRIMARY KEY (SESSION_ID)
+);
+***
+CREATE TABLE major (
+  MAJOR_ID varchar(15) NOT NULL,
+  MAJOR_NM varchar(60) NOT NULL,
+  DGRE_ID varchar(15) NOT NULL,
+  PRIMARY KEY (MAJOR_ID)
+);
+CREATE TABLE session_cache (
+  SESSION_ID varchar(45) NOT NULL,
+  LOGIN_TIME DATE NOT NULL,
+  USER_NUMBER varchar(10) NOT NULL,
+  PRIMARY KEY (SESSION_ID)
+);
+***
+CREATE TABLE student (
+  REG_ID varchar(128) NOT NULL,
+  FULL_NM varchar(60) NOT NULL,
+  FTHRS_NM varchar(60) NOT NULL,
+  DT_OF_BRTH varchar(10) NOT NULL,
+  ADRS_LN_1 varchar(60) NOT NULL,
+  ADRS_LN_2 varchar(60) DEFAULT NULL,
+  ADRS_LN_3 varchar(60) DEFAULT NULL,
+  PIN varchar(60) NOT NULL,
+  CNTCT_NO varchar(60) NOT NULL,
+  EMAIL varchar(60) DEFAULT NULL,
+  DP_PATH varchar(360) NOT NULL,
+  HGST_DGRE varchar(4) NOT NULL,
+  CRNT_DGRE varchar(4) NOT NULL,
+  SSC_MRKS varchar(6) NOT NULL,
+  SSC_RL_NO varchar(16) NOT NULL,
+  SSC_INST varchar(60) NOT NULL,
+  SSC_PAS_YR varchar(4) NOT NULL,
+  SSC_TOT_MRKS varchar(6) NOT NULL,
+  HSC_MRKS varchar(6) DEFAULT NULL,
+  HSC_MAJOR varchar(60) DEFAULT NULL,
+  HSC_TOT_MRKS varchar(6) DEFAULT NULL,
+  HSC_RL_NO varchar(16) DEFAULT NULL,
+  HSC_INST varchar(60) DEFAULT NULL,
+  HSC_PAS_YR varchar(4) DEFAULT NULL,
+  CLG_NM varchar(60) DEFAULT NULL,
+  DGRE_NM varchar(60) DEFAULT NULL,
+  CLG_MJR varchar(60) DEFAULT NULL,
+  CLG_1ST_YR_MRKS varchar(6) DEFAULT NULL,
+  CLG_2ND_YR_MRKS varchar(6) DEFAULT NULL,
+  CLG_3RD_YR_MRKS varchar(6) DEFAULT NULL,
+  CLG_4TH_YR_MRKS varchar(6) DEFAULT NULL,
+  CLG_ROLL_NO varchar(60) DEFAULT NULL,
+  MRKS_TYP varchar(60) DEFAULT NULL,
+  PRIMARY KEY (REG_ID)
+);
+***
+CREATE TABLE user_login_reg (
+  USR_ID varchar(12) NOT NULL,
+  PASSWORD varchar(128) DEFAULT NULL,
+  USER_NUMBER varchar(45) DEFAULT NULL,
+  REG_DATE varchar(45) DEFAULT NULL,
+  PRIMARY KEY (USR_ID)
+);
